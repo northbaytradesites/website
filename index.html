@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Bay Trade Sites | Websites for Local Trades in Sonoma County</title>
+<meta name="description" content="Simple, fast websites for electricians, plumbers, HVAC, landscapers and other trades in Petaluma, Santa Rosa and Sonoma County. Free homepage preview, live in 7 days, $499 launch price.">
+<style>
+  :root{
+    --navy:#14213d; --navy-2:#1d2d50; --orange:#f28c28; --orange-dk:#d9741a;
+    --cream:#faf7f2; --ink:#1b1b1b; --muted:#5b6472; --line:#e4e0d8; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  /* header */
+  header{background:var(--navy);color:var(--white);position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.3px;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo .mark{width:30px;height:30px;border-radius:6px;background:var(--orange);display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:15px}
+  .nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+  .nav ul a{text-decoration:none;opacity:.85}
+  .nav ul a:hover{opacity:1}
+  .btn{display:inline-block;background:var(--orange);color:var(--navy);font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px;border:0;cursor:pointer;font-size:16px;transition:background .15s}
+  .btn:hover{background:var(--orange-dk)}
+  .btn.ghost{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.35)}
+  .btn.ghost:hover{border-color:var(--white);background:transparent}
+  .nav .btn{padding:9px 16px;font-size:14px}
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--white);padding:84px 0 96px}
+  .hero .eyebrow{color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:14px}
+  .hero h1{font-size:clamp(34px,5.5vw,56px);line-height:1.08;max-width:780px;margin-bottom:22px;font-weight:800}
+  .hero p.lead{font-size:20px;max-width:640px;opacity:.88;margin-bottom:32px}
+  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .fine{margin-top:22px;font-size:14px;opacity:.7}
+  /* sections */
+  section{padding:80px 0}
+  h2{font-size:clamp(28px,3.6vw,38px);line-height:1.15;margin-bottom:14px;color:var(--navy);font-weight:800}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:44px;font-size:18px}
+  .grid{display:grid;gap:22px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:28px}
+  .card h3{font-size:19px;margin-bottom:8px;color:var(--navy)}
+  .card p{color:var(--muted);font-size:16px}
+  .step-n{width:38px;height:38px;border-radius:50%;background:var(--orange);color:var(--navy);font-weight:800;display:grid;place-items:center;margin-bottom:16px}
+  /* problem */
+  .problem{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .problem ul{list-style:none;display:grid;gap:14px;max-width:760px}
+  .problem li{padding-left:34px;position:relative;font-size:18px}
+  .problem li::before{content:"✕";position:absolute;left:0;top:0;color:#c0392b;font-weight:800}
+  /* included */
+  .checks{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px}
+  .checks li{padding-left:32px;position:relative}
+  .checks li::before{content:"✓";position:absolute;left:0;top:0;color:var(--orange-dk);font-weight:900;font-size:19px}
+  /* pricing */
+  .pricing{background:var(--navy);color:var(--white)}
+  .pricing h2{color:var(--white)}
+  .pricing .sub{color:rgba(255,255,255,.75)}
+  .price-card{background:var(--navy-2);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:34px}
+  .price-card.feature{border:2px solid var(--orange)}
+  .tag{display:inline-block;background:var(--orange);color:var(--navy);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+  .price-card h3{font-size:22px;margin-bottom:6px}
+  .price{font-size:46px;font-weight:800;line-height:1.1;margin:12px 0 4px}
+  .price small{font-size:17px;font-weight:500;opacity:.7}
+  .was{opacity:.65;font-size:15px;margin-bottom:20px}
+  .price-card ul{list-style:none;display:grid;gap:10px;margin:20px 0 28px}
+  .price-card li{padding-left:28px;position:relative;opacity:.92}
+  .price-card li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:900}
+  .addon{margin-top:24px;padding:20px 24px;border:1px dashed rgba(255,255,255,.3);border-radius:10px;font-size:16px}
+  /* trades */
+  .trades{display:flex;flex-wrap:wrap;gap:10px}
+  .trades span{background:var(--white);border:1px solid var(--line);padding:9px 16px;border-radius:30px;font-weight:600;color:var(--navy);font-size:15px}
+  /* about */
+  .about{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-box{max-width:760px}
+  .about-box p{margin-bottom:16px;font-size:18px}
+  /* faq */
+  details{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:12px}
+  summary{font-weight:700;color:var(--navy);cursor:pointer;font-size:17px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--orange-dk);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:12px;color:var(--muted)}
+  /* contact */
+  .contact{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:var(--white);text-align:center}
+  .contact h2{color:var(--white)}
+  .contact .sub{color:rgba(255,255,255,.78);margin-left:auto;margin-right:auto}
+  .contact .email{display:block;margin-top:18px;font-size:16px;opacity:.75}
+  footer{background:#0d1629;color:rgba(255,255,255,.6);font-size:14px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:820px){
+    .g3,.g2,.checks{grid-template-columns:1fr}
+    .nav ul{display:none}
+    section{padding:60px 0}
+    .hero{padding:60px 0 70px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><span class="mark">NB</span>North Bay Trade Sites</a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="btn">Free preview</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Websites for Sonoma County trades</div>
+    <h1>A website that makes your phone ring, live in 7 days.</h1>
+    <p class="lead">Simple, fast, mobile-friendly websites for electricians, plumbers, HVAC techs, landscapers and other local trades. We build a free preview of your homepage first, so you only pay if you like it.</p>
+    <div class="ctas">
+      <a href="#contact" class="btn">Get my free preview</a>
+      <a href="#pricing" class="btn ghost">See pricing</a>
+    </div>
+    <p class="fine">Serving Petaluma, Santa Rosa, Rohnert Park, Sonoma, Novato and the rest of the North Bay.</p>
+  </div>
+</div>
+
+<section class="problem">
+  <div class="wrap">
+    <h2>Most customers look you up before they call.</h2>
+    <p class="sub">If what they find looks like one of these, they call the next company on the list.</p>
+    <ul>
+      <li>No website at all, just a Yelp page or an old Facebook profile</li>
+      <li>A site that's hard to read on a phone, with no button to call</li>
+      <li>Old info: wrong phone number, missing services, no photos of your work</li>
+      <li>A quote from an agency for $3,000+ that you never got around to</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">You keep working. We handle the website. Most of it takes one short phone call from you.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="step-n">1</div>
+        <h3>Free homepage preview</h3>
+        <p>Tell us your business name and what you do. Within 48 hours we send you a real preview of your homepage. No cost, no obligation.</p>
+      </div>
+      <div class="card">
+        <div class="step-n">2</div>
+        <h3>15-minute call</h3>
+        <p>If you like it, we go over your services, service area and photos. You send a few pictures of your work from your phone.</p>
+      </div>
+      <div class="card">
+        <div class="step-n">3</div>
+        <h3>Live in 7 days</h3>
+        <p>We finish the site, connect your domain, and set it up so Google can find it. You approve it before it goes live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>What's included</h2>
+    <p class="sub">Everything a trade business needs to look legit and get calls, without paying for things you won't use.</p>
+    <ul class="checks">
+      <li>Up to 5 pages: Home, Services, About, Service Area, Contact</li>
+      <li>Big tap-to-call button on every page</li>
+      <li>Quote request form sent straight to your email</li>
+      <li>Looks right on phones, where most of your customers are</li>
+      <li>Fast loading, so people don't leave before it opens</li>
+      <li>Your license number and insurance info shown clearly</li>
+      <li>Gallery for photos of your work</li>
+      <li>Basic Google setup so you show up for local searches</li>
+      <li>All the writing done for you, in plain language</li>
+      <li>You own your domain and your content</li>
+    </ul>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <h2>Simple, flat pricing</h2>
+    <p class="sub">No contracts, no hourly billing, no surprise invoices.</p>
+    <div class="grid g2">
+      <div class="price-card feature">
+        <span class="tag">Launch price: first 3 clients</span>
+        <h3>Website build</h3>
+        <div class="price">$499 <small>one-time</small></div>
+        <div class="was">Regular price $799</div>
+        <ul>
+          <li>Up to 5 pages, written and designed for you</li>
+          <li>Mobile-friendly, tap-to-call, quote form</li>
+          <li>Free homepage preview before you pay</li>
+          <li>Live in 7 days after we get your info</li>
+          <li>Two rounds of changes included</li>
+        </ul>
+        <a href="#contact" class="btn">Claim a launch spot</a>
+      </div>
+      <div class="price-card">
+        <span class="tag" style="background:rgba(255,255,255,.15);color:#fff">Optional</span>
+        <h3>Care plan</h3>
+        <div class="price">$49 <small>/ month</small></div>
+        <div class="was">Cancel any time</div>
+        <ul>
+          <li>Hosting and security, so the site stays up and safe</li>
+          <li>Text or email us changes: new services, prices, photos</li>
+          <li>Changes done within 2 business days</li>
+          <li>Monthly check that your forms and phone links work</li>
+          <li>No hourly charges for small edits</li>
+        </ul>
+        <a href="#contact" class="btn ghost">Ask about the care plan</a>
+      </div>
+    </div>
+    <div class="addon"><strong>Add-on: Google Business Profile setup, $150.</strong> We set up or clean up your Google listing (hours, services, photos, service area) so you show up on Google Maps.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Built for the trades</h2>
+    <p class="sub">If you work with your hands and get jobs from local customers, this is for you.</p>
+    <div class="trades">
+      <span>Electricians</span><span>Plumbers</span><span>HVAC</span><span>Landscapers</span><span>Tree service</span><span>Painters</span><span>Roofers</span><span>Handymen</span><span>House cleaning</span><span>Concrete &amp; masonry</span><span>Fencing</span><span>Pool service</span><span>Pest control</span><span>Garage doors</span>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap about-box">
+    <h2>Local, and easy to reach</h2>
+    <p>North Bay Trade Sites is run by John, a Petaluma local who's heading into the electrical trade himself. I know most trade owners don't have time to deal with web designers, so I keep it simple: a fair flat price, a site that's actually done in a week, and someone you can text when something needs to change.</p>
+    <p>No long contracts. If it isn't working for you, you can cancel the care plan any time and keep your domain.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <p class="sub">If yours isn't here, just email.</p>
+    <details>
+      <summary>Is the preview really free?</summary>
+      <p>Yes. We build your homepage preview at no cost and with no obligation. If you don't like it, you don't pay anything.</p>
+    </details>
+    <details>
+      <summary>Why is it so much cheaper than other web designers?</summary>
+      <p>We only build one kind of site, websites for local trades, so we're not starting from scratch every time. You get a clean, fast site without paying for features a trade business doesn't need.</p>
+    </details>
+    <details>
+      <summary>What do I need to give you?</summary>
+      <p>Your business name, phone number, the services you offer, the towns you cover, your license number if you have one, and a few photos of your work from your phone. We write everything else.</p>
+    </details>
+    <details>
+      <summary>Do I have to get the care plan?</summary>
+      <p>No. If you skip it, we hand the site over to you and you're responsible for hosting and changes. Most owners keep the care plan so they never have to think about it.</p>
+    </details>
+    <details>
+      <summary>Do I own the website?</summary>
+      <p>You own your domain name and all your content (text, photos, logo). If you ever leave, we help you move it.</p>
+    </details>
+    <details>
+      <summary>Will this get me to the top of Google?</summary>
+      <p>No honest designer can promise that. We build the site the way Google likes (fast, mobile-friendly, clear services and service area) and set up the basics so you can be found. Reviews from real customers and a good Google Business Profile matter a lot too, and we can help with the profile.</p>
+    </details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Get your free homepage preview</h2>
+    <p class="sub">Email your business name, what you do, and the towns you serve. You'll get a preview back within 48 hours.</p>
+    <a class="btn" href="mailto:northbaytradesites@gmail.com?subject=Free%20website%20preview&amp;body=Business%20name%3A%0AWhat%20we%20do%3A%0ATowns%20we%20serve%3A%0ABest%20phone%20number%3A%0A">Email for a free preview</a>
+    <span class="email">northbaytradesites@gmail.com</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 North Bay Trade Sites · Petaluma, CA</span>
+    <span>Websites for local trades in Sonoma &amp; Marin County</span>
+  </div>
+</footer>
+
+</body>
+</html>
